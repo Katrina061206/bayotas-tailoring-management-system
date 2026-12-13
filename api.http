@@ -1,0 +1,59 @@
+@baseUrl = http://localhost:3001
+@token = replace-with-a-short-lived-supabase-access-token
+
+# These protected requests require a valid Supabase Auth access token.
+# Do not commit a real token. The unauthenticated API returns HTTP 401.
+# Local verification (2026-12-14): /api/health returned 200; all four protected
+# order routes returned 401 when called without a bearer token.
+
+### Service and environment status (does not reveal secret values)
+GET {{baseUrl}}/api/health
+
+### Search by synthetic client code
+GET {{baseUrl}}/api/orders?q=CLIENT-001
+Authorization: Bearer {{token}}
+
+### Create an order with synthetic data only
+# @name createOrder
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerCode": "CLIENT-001",
+  "garmentType": "Dress",
+  "dueDate": "2027-12-30"
+}
+
+### Invalid input must return 400 (no name or contact details)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerCode": "Maria Santos",
+  "garmentType": "Dress",
+  "dueDate": "2027-12-30"
+}
+
+> {%
+client.test("real-person name is rejected", function () {
+  client.assert(response.status === 400, "Expected HTTP 400");
+});
+%}
+
+### Update an existing order; replace the UUID with a returned id
+PATCH {{baseUrl}}/api/orders/00000000-0000-4000-8000-000000000000/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "in_progress"
+}
+
+### Generate a server-side AI checklist; replace UUID with a returned id
+POST {{baseUrl}}/api/orders/00000000-0000-4000-8000-000000000000/ai-plan
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
