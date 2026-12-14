@@ -1,24 +1,26 @@
 /* Theme tokens */
 :root {
   color-scheme: light;
-  --color-pistachio-green: #B9C255;
-  --color-frost-blue: #E6F1FA;
-  --color-iced-denim-blue: #5798D7;
-  --color-ink: #26332f;
-  --color-action-ink: #202A26;
-  --color-muted: #596a73;
-  --color-paper: #F7FAFC;
+  --color-deep-teal: #0E2931;
+  --color-dark-teal: #12484C;
+  --color-turquoise: #2B7574;
+  --color-burgundy: #861211;
+  --color-warm-gray: #E2E2E0;
+  --color-ink: #0E2931;
+  --color-action-ink: #ffffff;
+  --color-muted: #526669;
+  --color-paper: #F5F6F4;
   --color-surface: #ffffff;
-  --color-border: #D7E5EF;
-  --color-blue-hover: #326FA8;
-  --color-pistachio-tint: #F4F6DF;
-  --color-shadow: rgba(38, 51, 47, 0.09);
-  --color-focus-ring: rgba(87, 152, 215, 0.3);
+  --color-border: #D7DEDB;
+  --color-teal-tint: #E8F0EE;
+  --color-burgundy-tint: #F7ECEB;
+  --color-shadow: rgba(14, 41, 49, 0.1);
+  --color-focus-ring: rgba(43, 117, 116, 0.3);
   --gradient-brand: linear-gradient(
     120deg,
-    #B9C255 0%,
-    #E6F1FA 48%,
-    #5798D7 100%
+    #861211 0%,
+    #12484C 48%,
+    #2B7574 100%
   );
 }
 
@@ -73,8 +75,8 @@ select:focus-visible {
 .topbar {
   position: relative;
   z-index: 1;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border-bottom: 1px solid rgba(226, 226, 224, 0.14);
+  background: var(--color-deep-teal);
 }
 
 .topbar-inner {
@@ -89,44 +91,46 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--color-ink);
+  color: var(--color-surface);
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .brand:hover {
-  color: var(--color-ink);
+  color: var(--color-surface);
 }
 
 .brand-mark {
   display: inline-grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 0.75rem;
-  background: var(--color-iced-denim-blue);
-  color: var(--color-ink);
-  font-size: 1.1rem;
+  overflow: hidden;
+  border: 1px solid rgba(226, 226, 224, 0.28);
+  border-radius: 0.8rem;
+  background: var(--color-dark-teal);
 }
 
-.brand-mark.gradient-background {
-  background: var(--gradient-brand);
-  color: var(--color-ink);
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .topbar-label {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-muted);
+  color: var(--color-warm-gray);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .topbar-label .bi {
-  color: #647d39;
+  color: #86BFBA;
 }
 
 .topbar-actions {
@@ -135,14 +139,27 @@ select:focus-visible {
   gap: 0.9rem;
 }
 
+.topbar .small-button {
+  border-color: rgba(226, 226, 224, 0.28);
+  background: transparent;
+  color: var(--color-warm-gray);
+}
+
+.topbar .small-button:hover:not(:disabled) {
+  border-color: var(--color-turquoise);
+  background: rgba(43, 117, 116, 0.25);
+  color: var(--color-surface);
+}
+
 .auth-main {
   display: grid;
   min-height: calc(100vh - 135px);
   place-items: center;
   padding: 2rem 1.25rem;
   background:
-    radial-gradient(ellipse at 85% 15%, rgba(87, 152, 215, 0.12), transparent 34%),
-    var(--color-frost-blue);
+    radial-gradient(ellipse at 12% 18%, rgba(43, 117, 116, 0.56), transparent 36%),
+    radial-gradient(ellipse at 90% 92%, rgba(134, 18, 17, 0.3), transparent 38%),
+    var(--color-deep-teal);
 }
 
 .auth-card {
@@ -153,7 +170,7 @@ select:focus-visible {
   background:
     linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
     var(--gradient-brand) border-box;
-  box-shadow: 0 1rem 2.5rem var(--color-shadow);
+  box-shadow: 0 1.5rem 4rem rgba(5, 23, 28, 0.28);
 }
 
 .auth-card h1 {
@@ -235,14 +252,14 @@ select:focus-visible {
 }
 
 .button-primary {
-  border-color: var(--color-iced-denim-blue);
-  background: var(--color-iced-denim-blue);
+  border-color: var(--color-dark-teal);
+  background: var(--color-dark-teal);
   color: var(--color-action-ink);
 }
 
 .button-primary:hover:not(:disabled) {
-  border-color: var(--color-blue-hover);
-  background: var(--color-blue-hover);
+  border-color: var(--color-deep-teal);
+  background: var(--color-deep-teal);
   color: var(--color-surface);
 }
 
@@ -253,8 +270,8 @@ select:focus-visible {
 }
 
 .button-secondary:hover:not(:disabled) {
-  border-color: var(--color-iced-denim-blue);
-  background: var(--color-frost-blue);
+  border-color: var(--color-turquoise);
+  background: var(--color-teal-tint);
 }
 
 /* Summary cards */
@@ -304,14 +321,14 @@ select:focus-visible {
   height: 2.2rem;
   place-items: center;
   border-radius: 0.65rem;
-  background: var(--color-frost-blue);
-  color: var(--color-iced-denim-blue);
+  background: var(--color-teal-tint);
+  color: var(--color-dark-teal);
   font-size: 1rem;
 }
 
 .summary-card:nth-child(2) .summary-icon {
-  background: var(--color-pistachio-tint);
-  color: #58612a;
+  background: var(--color-burgundy-tint);
+  color: var(--color-burgundy);
 }
 
 /* Orders workspace */
@@ -321,9 +338,9 @@ select:focus-visible {
   gap: 0.65rem;
   margin: 0 0 1.25rem;
   padding: 0.85rem 1rem;
-  border: 1px solid #dfe5b4;
+  border: 1px solid #C2D8D4;
   border-radius: 0.7rem;
-  background: var(--color-pistachio-tint);
+  background: var(--color-teal-tint);
   color: var(--color-ink);
   font-size: 0.86rem;
   line-height: 1.5;
@@ -331,7 +348,7 @@ select:focus-visible {
 
 .privacy-note .bi {
   margin-top: 0.1rem;
-  color: #58612a;
+  color: var(--color-dark-teal);
 }
 
 .orders-panel {
@@ -400,7 +417,7 @@ select:focus-visible {
 .search-field input:focus,
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--color-iced-denim-blue);
+  border-color: var(--color-turquoise);
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 0;
 }
@@ -417,7 +434,7 @@ select:focus-visible {
 
 .orders-table th {
   padding: 0.85rem 1.15rem;
-  background: #F6FAFD;
+  background: #F3F5F3;
   color: var(--color-muted);
   font-size: 0.72rem;
   font-weight: 750;
@@ -452,19 +469,20 @@ select:focus-visible {
   padding: 0.35rem 1.8rem 0.35rem 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-frost-blue);
+  background: var(--color-teal-tint);
   color: var(--color-ink);
   font-size: 0.8rem;
   font-weight: 650;
 }
 
 .status-select[data-status="ready"] {
-  border-color: #dfe5b4;
-  background: var(--color-pistachio-tint);
+  border-color: #D6B2B0;
+  background: var(--color-burgundy-tint);
+  color: var(--color-burgundy);
 }
 
 .status-select[data-status="collected"] {
-  background: #f0f2f3;
+  background: var(--color-warm-gray);
 }
 
 .row-actions {
@@ -490,8 +508,8 @@ select:focus-visible {
 }
 
 .small-button:hover:not(:disabled) {
-  border-color: var(--color-iced-denim-blue);
-  background: var(--color-frost-blue);
+  border-color: var(--color-turquoise);
+  background: var(--color-teal-tint);
 }
 
 .small-button:disabled {
@@ -501,15 +519,15 @@ select:focus-visible {
 
 .ai-note-row td {
   padding-top: 0;
-  background: #fbfdfe;
+  background: #F7F8F6;
 }
 
 .ai-note {
   margin: 0.15rem 0 0.85rem;
   padding: 0.85rem 1rem;
-  border-left: 3px solid var(--color-pistachio-green);
+  border-left: 3px solid var(--color-burgundy);
   border-radius: 0 0.55rem 0.55rem 0;
-  background: var(--color-pistachio-tint);
+  background: var(--color-burgundy-tint);
   color: var(--color-ink);
   font-size: 0.86rem;
   line-height: 1.55;
@@ -531,7 +549,7 @@ select:focus-visible {
 .empty-state .bi {
   display: block;
   margin-bottom: 0.8rem;
-  color: var(--color-iced-denim-blue);
+  color: var(--color-turquoise);
   font-size: 2rem;
 }
 
@@ -553,14 +571,14 @@ select:focus-visible {
 }
 
 .message-error {
-  border-color: #e6c6c1;
-  background: #fff8f6;
-  color: #7a2d24;
+  border-color: #D6B2B0;
+  background: var(--color-burgundy-tint);
+  color: var(--color-burgundy);
 }
 
 .message-success {
-  border-color: #dfe5b4;
-  background: var(--color-pistachio-tint);
+  border-color: #C2D8D4;
+  background: var(--color-teal-tint);
 }
 
 .dialog-backdrop {
@@ -571,7 +589,7 @@ select:focus-visible {
   overflow-y: auto;
   place-items: center;
   padding: 1rem;
-  background: rgba(25, 39, 48, 0.45);
+  background: rgba(14, 41, 49, 0.58);
 }
 
 .order-dialog {

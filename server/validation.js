@@ -23,6 +23,11 @@ export const orderInputSchema = z.object({
     .toUpperCase()
     .regex(/^CLIENT-\d{3,8}$/, "Use a synthetic code such as CLIENT-001."),
   garmentType: z.enum(garmentTypes),
+  quantity: z.coerce.number().int().min(1).max(100),
+  unitPrice: z
+    .string()
+    .regex(/^\d{1,7}(?:\.\d{1,2})?$/, "Enter a price with at most two decimal places.")
+    .transform(Number),
   dueDate: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)

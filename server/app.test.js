@@ -46,6 +46,8 @@ test("all order APIs require an authenticated Supabase session", async () => {
       body: JSON.stringify({
         customerCode: "CLIENT-001",
         garmentType: "Dress",
+        quantity: 1,
+        unitPrice: "850.00",
         dueDate: "2027-01-15",
       }),
     }),

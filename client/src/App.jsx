@@ -5,6 +5,7 @@ import {
   getOrders,
   updateOrderStatus,
 } from "./api.js";
+import bayotasLogo from "../../assets/images/bayotas-tailoring-logo.png";
 import { supabase } from "./supabase.js";
 
 const statusLabels = {
@@ -68,6 +69,8 @@ function OrderForm({ onClose, onCreated }) {
     const order = {
       customerCode: formData.get("customerCode"),
       garmentType: formData.get("garmentType"),
+      quantity: formData.get("quantity"),
+      unitPrice: formData.get("unitPrice"),
       dueDate: formData.get("dueDate"),
     };
 
@@ -99,7 +102,7 @@ function OrderForm({ onClose, onCreated }) {
         <div className="dialog-heading">
           <div>
             <h2 id="new-order-title">Add a tailoring order</h2>
-            <p>Use a made-up client code. Do not enter real customer information.</p>
+            <p>Use an existing synthetic test customer code. The app will not create customer records.</p>
           </div>
           <button
             className="icon-button"
@@ -134,7 +137,40 @@ function OrderForm({ onClose, onCreated }) {
               required
             />
             <span className="form-hint">
-              This field only accepts a code such as CLIENT-001, not a name or phone number.
+              Enter a synthetic code already in your test customer table, not a real name or phone number.
+            </span>
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="quantity">Quantity</label>
+            <input
+              className="form-control"
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              max="100"
+              step="1"
+              defaultValue="1"
+              required
+            />
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="unit-price">Unit price</label>
+            <input
+              className="form-control"
+              id="unit-price"
+              name="unitPrice"
+              type="number"
+              min="0"
+              max="9999999.99"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+            <span className="form-hint">
+              This records the order item price only; the app does not process payments.
             </span>
           </div>
 
@@ -198,6 +234,11 @@ function OrderRow({
   onGeneratePlan,
 }) {
   const checklist = order.latest_ai_checklist;
+  const statuses = {
+    ...statusLabels,
+    [order.status]: statusLabels[order.status] ||
+      String(order.status).replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+  };
 
   return (
     <>
@@ -220,7 +261,7 @@ function OrderRow({
             disabled={updating}
             onChange={(event) => onStatusChange(order.id, event.target.value)}
           >
-            {Object.entries(statusLabels).map(([value, label]) => (
+            {Object.entries(statuses).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>
@@ -293,8 +334,8 @@ function AuthScreen({ configurationMissing = false, message = "" }) {
       <header className="topbar">
         <div className="container topbar-inner">
           <a className="brand" href="/" aria-label="Bayotas Tailoring home">
-            <span className="brand-mark gradient-background" aria-hidden="true">
-              <i className="bi bi-scissors" />
+            <span className="brand-mark" aria-hidden="true">
+              <img className="brand-logo" src={bayotasLogo} alt="" />
             </span>
             <span>Bayotas Tailoring</span>
           </a>
@@ -439,7 +480,7 @@ function Dashboard({ onSignOut, authError }) {
             : order,
         ),
       );
-      setNotice("AI preparation checklist generated and saved.");
+      setNotice("AI preparation checklist generated. It is not saved in the current database schema.");
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -467,8 +508,8 @@ function Dashboard({ onSignOut, authError }) {
       <header className="topbar">
         <div className="container topbar-inner">
           <a className="brand" href="/" aria-label="Bayotas Tailoring home">
-            <span className="brand-mark gradient-background" aria-hidden="true">
-              <i className="bi bi-scissors" />
+            <span className="brand-mark" aria-hidden="true">
+              <img className="brand-logo" src={bayotasLogo} alt="" />
             </span>
             <span>Bayotas Tailoring</span>
           </a>

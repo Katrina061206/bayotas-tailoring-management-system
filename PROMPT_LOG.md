@@ -20,6 +20,9 @@ database URLs, or other secrets are included.
 7. **Supabase configuration** — Supplied project URL, publishable/secret key
    names, and JWKS endpoint to enable the Supabase integration. Credential
    values are intentionally not recorded here.
+8. **Existing database schema** — Supplied the existing public table columns
+   for customers, tailoring orders, order items, and order status history, and
+   clarified that the capstone should use the existing Supabase schema.
 
 The initial static-page direction has been superseded by the later capstone
 stack. The plan and local implementation still require instructor review and

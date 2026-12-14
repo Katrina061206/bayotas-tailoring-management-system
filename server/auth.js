@@ -81,5 +81,6 @@ export async function requireSupabaseUser(request, response, next) {
   }
 
   request.authUser = { id: payload.sub };
+  request.authToken = match[1];
   next();
 }

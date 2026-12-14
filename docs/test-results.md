@@ -2,20 +2,23 @@
 
 Recorded on 2026-12-14 in the development environment:
 
-- `npm test` — 8 tests passed, 0 failed.
-- `npm run build` — Vite production bundle completed successfully.
+- `npm test` — 11 tests passed, 0 failed.
+- `npm run build` — Vite production bundle completed successfully with the
+  supplied logo asset.
 - `npm audit` — 0 dependency vulnerabilities after updating Zod to its patched
   major version.
 - `GET /api/health` — HTTP 200; reports Supabase, auth, and AI as unconfigured
   without returning credential values.
-- `GET /api/orders` without a bearer token — HTTP 401.
+- Protected order API requests without a bearer token — HTTP 401.
 - Browser preview at `http://localhost:5173` — the Supabase setup state
-  rendered. At a 390px mobile viewport it had no horizontal page overflow.
-- The order API routes reject unauthenticated requests; request validation and
-  AI configuration checks are covered by automated tests.
+  rendered with the reference color palette. At a 390px mobile viewport, the
+  document width matched the viewport width (no horizontal overflow).
+- No request was made to the Supabase project and no tables were changed.
+- A mocked API test confirmed the server sends the signed-in user's token with
+  the publishable key, not a Supabase secret key.
 
-Not verified: valid JWT/JWKS authentication with this Supabase project, the
-authorized-user allowlist, a live database connection or migration, successful
-create/search/status operations, a real AI provider response, Vercel
-deployment, public GitHub publication, or a video demo. Those require rotated
-credentials, schema review, and account access.
+Not verified: valid JWT/JWKS authentication with this Supabase project, RLS
+policies, existing status constraints, successful operations against
+synthetic-only rows, a real AI provider response, Vercel deployment, public
+GitHub publication, or a video demo. Never connect this capstone to production
+customer data.

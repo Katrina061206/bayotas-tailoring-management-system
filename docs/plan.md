@@ -23,19 +23,21 @@ app improves income or employment outcomes.
 ## MVP requirements
 
 - **FR-01 — Store work orders:** Create an order with a synthetic client code,
-  garment/service category, due date, and status. Persist it in PostgreSQL.
+  garment/service category, quantity, unit price, due date, and status using
+  the existing Supabase tables. Customer records must already be synthetic;
+  the app never creates them.
 - **FR-02 — Search:** Search by order code, synthetic client code, or
   garment/service category.
 - **FR-03 — AI feature:** Generate a four-step work-preparation checklist on
-  the server using only garment category and due date; save the result against
-  its order.
+  the server using only garment category and due date; return it for the
+  current session without adding a database table.
 - **FR-04 — Track progress:** Update an order through received, in progress,
   ready, and collected.
 - **NFR-01 — Privacy:** Do not collect customer names, phone numbers, exact
   measurements, or other real personal data.
-- **NFR-02 — Server boundary:** Keep the database connection string and AI key
-  on the server. Validate requests and use the Supabase query builder for
-  database filters and writes.
+- **NFR-02 — Server boundary:** Keep the AI key on the server, validate
+  requests, use the Supabase query builder, and pass the user's JWT so existing
+  RLS policies apply.
 - **NFR-03 — Access control:** Require a Supabase Auth access token for every
   order API route and verify it with the project's JWKS.
 
@@ -45,9 +47,10 @@ app improves income or employment outcomes.
 - **API:** Express on Node.js; Vercel Node function in deployment.
 - **Authentication:** Supabase Auth email/password sign-in; API JWT verification
   uses the configured JWKS URL. The app has no public sign-up flow.
-- **Database:** Existing Supabase PostgreSQL project through the server-side
-  Supabase data API. The pooler connection string is used only by the explicit
-  migration runner, and the migration must be reviewed against the live schema.
+- **Database:** Existing `tailoring_orders`, `order_items`,
+  `order_status_history`, and `customers` tables through PostgREST with the
+  signed-in user's access token and owner-scoped filters. No schema changes or
+  migrations are run.
 - **AI:** Server-side OpenAI-compatible chat-completions endpoint. The app
   reports a configuration error if no server key is provided; it does not
   return a fabricated checklist.
@@ -55,19 +58,23 @@ app improves income or employment outcomes.
 
 ## Data model
 
-1. `public.bayotas_tsms_orders`: one tailoring order.
-2. `public.bayotas_tsms_ai_notes`: one generated checklist, linked to an order
-   through `order_id`.
+1. `public.tailoring_orders`: one order, with customer and owner identifiers.
+2. `public.order_items`: garment/service lines, quantity, and unit price.
+3. `public.order_status_history`: audit entries for status changes.
+4. `public.customers`: existing customer references; API reads only synthetic
+   codes and never selects personal details.
 
-No sample rows are inserted. See [`erd.md`](./erd.md) and
-[`sample-json.md`](./sample-json.md).
+No tables, customer rows, or sample orders are created. AI checklists are
+transient because the supplied schema has no AI-notes table. See
+[`erd.md`](./erd.md) and [`sample-json.md`](./sample-json.md).
 
 ## API routes
 
 1. `GET /api/orders?q=...` — list/search orders and independent summary counts.
 2. `POST /api/orders` — validate and create an order.
 3. `PATCH /api/orders/:id/status` — update an order's status.
-4. `POST /api/orders/:id/ai-plan` — generate and save an AI checklist.
+4. `POST /api/orders/:id/ai-plan` — generate an AI checklist for the current
+   session.
 5. `GET /api/health` — operational/configuration check.
 
 The rubric's 3–4 MVP endpoints are the first four; health is an operational
@@ -75,7 +82,7 @@ check.
 
 ## Explicitly out of scope
 
-Payments, customer contact data, body measurements, inventory, multi-tenant
-data isolation, and claims of measured community impact are not included. The
-MVP has sign-in but is still restricted to synthetic data until its access
-model and deployment are reviewed.
+Payments, customer contact data, body measurements, inventory changes,
+multi-tenant data administration, and claims of measured community impact are
+not included. The MVP has sign-in but is restricted to synthetic-only test
+records until its RLS policies and deployment are reviewed.

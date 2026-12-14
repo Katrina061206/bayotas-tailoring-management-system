@@ -25,6 +25,8 @@ Request:
 {
   "customerCode": "CLIENT-001",
   "garmentType": "Dress",
+  "quantity": 1,
+  "unitPrice": "850.00",
   "dueDate": "2027-01-15"
 }
 ```
@@ -40,7 +42,18 @@ Response (`201 Created`):
     "garment_type": "Dress",
     "due_date": "2027-01-15",
     "status": "received",
-    "created_at": "2027-01-02T08:30:00.000Z"
+    "created_at": "2027-01-02T08:30:00.000Z",
+    "items": [
+      {
+        "order_id": "d56f0bd9-faa7-4b79-9bfd-7ace360cf261",
+        "garment_name": "Dress",
+        "quantity": 1,
+        "unit_price": 850,
+        "line_total": 850
+      }
+    ],
+    "latest_ai_checklist": null,
+    "ai_note_created_at": null
   }
 }
 ```
@@ -86,16 +99,15 @@ Response (`200 OK`): `{ "data": { "...": "updated order fields" } }`
 
 ## Generate a work-preparation checklist — `POST /api/orders/:id/ai-plan`
 
-Request body: `{}`. The API loads the garment type and due date from the
-database, sends only those fields to the configured AI provider, and saves the
-result in the related notes table.
+Request body: `{}`. The API loads the garment name and due date from the
+database, sends only those fields to the configured AI provider, and returns
+the checklist without persisting it (the existing schema has no AI-notes table).
 
-Response (`201 Created`):
+Response (`200 OK`):
 
 ```json
 {
   "data": {
-    "id": "8ae7ca88-01c0-4c8a-9c55-50ed108952b4",
     "order_id": "d56f0bd9-faa7-4b79-9bfd-7ace360cf261",
     "checklist": [
       "Review the work request and confirm the garment category.",
@@ -103,7 +115,7 @@ Response (`201 Created`):
       "Plan a fitting and quality-check point before the due date.",
       "Inspect the finished work and record the order status."
     ],
-    "created_at": "2027-01-02T08:35:00.000Z"
+    "generated_at": "2027-01-02T08:35:00.000Z"
   }
 }
 ```
@@ -116,6 +128,8 @@ Request with a name in place of a synthetic client code:
 {
   "customerCode": "Maria Santos",
   "garmentType": "Dress",
+  "quantity": 1,
+  "unitPrice": "850.00",
   "dueDate": "2027-01-15"
 }
 ```
@@ -124,6 +138,6 @@ Response (`400 Bad Request`):
 
 ```json
 {
-  "error": "Provide a valid synthetic client code, garment type, and due date."
+  "error": "Provide a valid existing synthetic customer code, garment, quantity, price, and due date."
 }
 ```

@@ -22,6 +22,8 @@ Authorization: Bearer {{token}}
 {
   "customerCode": "CLIENT-001",
   "garmentType": "Dress",
+  "quantity": 1,
+  "unitPrice": "850.00",
   "dueDate": "2027-12-30"
 }
 
@@ -33,6 +35,8 @@ Authorization: Bearer {{token}}
 {
   "customerCode": "Maria Santos",
   "garmentType": "Dress",
+  "quantity": 1,
+  "unitPrice": "850.00",
   "dueDate": "2027-12-30"
 }
 
